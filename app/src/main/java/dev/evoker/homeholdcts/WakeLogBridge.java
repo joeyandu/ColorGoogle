@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 package dev.evoker.homeholdcts;
 
+import android.app.ForegroundServiceStartNotAllowedException;
 import android.content.ContentProvider;
 import android.content.ContentValues;
 import android.content.Context;
@@ -44,7 +45,12 @@ public final class WakeLogBridge extends ContentProvider {
         HomeHoldService.adbAgentChanged();
         WirelessRecovery.get(getContext()).agentChanged();
         if (RunIntent.localEnabled(getContext())) {
-            getContext().startForegroundService(new Intent(getContext(), HomeHoldService.class));
+            try {
+                getContext().startForegroundService(new Intent(getContext(), HomeHoldService.class));
+            } catch (ForegroundServiceStartNotAllowedException denied) {
+                // The live Binder is attached. MainActivity starts the watcher on resume.
+                AgentDiagnostics.app(getContext(), "WATCHER_START_DEFERRED reason=background_start_denied");
+            }
         }
         Bundle result = new Bundle();
         result.putBoolean("attached", true);
