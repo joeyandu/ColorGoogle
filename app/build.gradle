@@ -96,10 +96,10 @@ android {
         minSdk 32
         targetSdk 36
 
-        versionCode 17000100
+        versionCode 17000102
         def cameraMode = providers.gradleProperty('cameraQueryMode').getOrElse('binder')
         if (!(cameraMode in ['binder', 'shell'])) throw new GradleException('cameraQueryMode must be binder or shell')
-        versionName cameraMode == 'shell' ? "17.0.1-baseline" : "17.0.1"
+        versionName cameraMode == 'shell' ? "17.0.1-reconnect.1-baseline" : "17.0.1-reconnect.1"
         buildConfigField 'boolean', 'CAMERA_BINDER_QUERIES', (cameraMode == 'binder').toString()
         buildConfigField 'String', 'AGENT_START_SCRIPT', groovy.json.JsonOutput.toJson(rootProject.file('tools/activate-agent.sh').getText('UTF-8'))
     }

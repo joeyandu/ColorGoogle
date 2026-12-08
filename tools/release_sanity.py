@@ -49,8 +49,8 @@ locales_xml = read("app/src/main/res/xml/locales_config.xml")
 
 # Build / identity / signing.
 check("applicationId", 'applicationId "dev.evoker.homeholdcts"' in gradle)
-check("versionCode", "versionCode 17000100" in gradle)
-check("versionName", '"17.0.1"' in gradle)
+check("versionCode", "versionCode 17000102" in gradle)
+check("versionName", '"17.0.1-reconnect.1"' in gradle)
 check("compileSdk", "compileSdk 36" in gradle)
 check("targetSdk", "targetSdk 36" in gradle)
 check("minSdk", "minSdk 32" in gradle)

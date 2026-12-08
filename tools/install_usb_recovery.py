@@ -20,7 +20,7 @@ def main():
     p.add_argument('action', choices=['install', 'uninstall', 'status'])
     p.add_argument('--serial')
     p.add_argument('--port', type=int, default=5038)
-    p.add_argument('--version', type=int, default=17000100)
+    p.add_argument('--version', type=int, default=17000102)
     args = p.parse_args()
     domain = 'gui/' + str(os.getuid())
     if args.action == 'status':
